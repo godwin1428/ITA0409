@@ -1,0 +1,788 @@
+################################################################################
+#                                    SET A                                     #
+################################################################################
+
+================================================================================
+SET A - Q1. Student Academic Record Management
+================================================================================
+# Vectors
+marks <- c(85, 72, 90, 45, 68)
+names <- c("Alice", "Bob", "Charlie", "David", "Eva")
+pass_status <- c(TRUE, TRUE, TRUE, FALSE, TRUE)
+
+print(marks); print(names); print(pass_status)
+
+# 5x4 Matrix (5 students, 4 subjects)
+marks_mat <- matrix(c(85, 78, 92, 88,
+                      70, 65, 75, 80,
+                      90, 95, 89, 94,
+                      45, 50, 42, 48,
+                      68, 72, 70, 74),
+                    nrow = 5, ncol = 4, byrow = TRUE,
+                    dimnames = list(names, c("Math", "Stats", "R_Prog", "DBMS")))
+print("5x4 Marks Matrix:")
+print(marks_mat)
+
+# 3D Array across 3 examinations
+exam_arr <- array(sample(40:100, 60, replace = TRUE),
+                  dim = c(5, 4, 3),
+                  dimnames = list(names, c("Math", "Stats", "R_Prog", "DBMS"),
+                                  c("Exam1", "Exam2", "Exam3")))
+print("3D Array of Marks across 3 Exams:")
+print(exam_arr)
+
+# Retrieve specific student marks (e.g., Charlie in Exam 2)
+print("Charlie's marks in Exam 2:")
+print(exam_arr["Charlie", , "Exam2"])
+
+================================================================================
+SET A - Q2. Employee Salary Management
+================================================================================
+emp_df <- data.frame(
+  Name = c("John", "Priya", "Alex", "Meera"),
+  Salary = c(55000, 72000, 48000, 65000),
+  Experience = c(3, 6, 2, 5),
+  Department = c("IT", "HR", "Finance", "IT")
+)
+
+# Department factor
+dept_factor <- factor(emp_df$Department)
+print(dept_factor)
+
+# List with employee details, salary matrix, and average salary function
+sal_mat <- matrix(emp_df$Salary, nrow = 2, ncol = 2)
+avg_sal_fn <- function(s) { return(mean(s)) }
+
+emp_list <- list(Details = emp_df, SalaryMatrix = sal_mat, AvgSalary = avg_sal_fn)
+print(emp_list)
+print(paste("Average Salary:", emp_list$AvgSalary(emp_df$Salary)))
+
+# Add a new employee
+new_emp <- data.frame(Name = "Karan", Salary = 80000, Experience = 7, Department = "IT")
+emp_df <- rbind(emp_df, new_emp)
+
+# Sort by salary
+emp_sorted <- emp_df[order(emp_df$Salary), ]
+print("Sorted Employees:")
+print(emp_sorted)
+
+# Export to CSV
+write.csv(emp_sorted, "employees.csv", row.names = FALSE)
+
+================================================================================
+SET A - Q3. Flower Classification and Statistical Analysis
+================================================================================
+data("iris")
+print(dim(iris))
+print(summary(iris))
+print(sapply(iris[, 1:4], sd))
+print(sapply(iris[, 1:4], quantile))
+
+# Average Sepal.Length and Petal.Length per species
+print(aggregate(cbind(Sepal.Length, Petal.Length) ~ Species, data = iris, mean))
+
+# Categorize Sepal.Length into 3 groups
+iris$Sepal_Group <- cut(iris$Sepal.Length, breaks = 3, labels = c("Short", "Medium", "Long"))
+print(table(iris$Species, iris$Sepal_Group))
+
+# Plots
+boxplot(Sepal.Length ~ Species, data = iris, main = "Sepal Length by Species", col = "lightblue")
+hist(iris$Petal.Length, main = "Histogram of Petal Length", col = "lightgreen", xlab = "Petal Length")
+plot(iris$Sepal.Length, iris$Petal.Length, col = iris$Species, pch = 19,
+     main = "Sepal vs Petal Length", xlab = "Sepal Length", ylab = "Petal Length")
+
+================================================================================
+SET A - Q4. Advertising Sales Prediction
+================================================================================
+adv <- data.frame(
+  Spend = c(10, 20, 30, 40, 50, 60, 70),
+  Sales = c(15, 24, 33, 45, 52, 64, 73)
+)
+
+model <- lm(Sales ~ Spend, data = adv)
+print("Model Coefficients:")
+print(coef(model))
+print(summary(model))
+
+# Predict for new expenditure values
+new_data <- data.frame(Spend = c(25, 45, 80))
+preds <- predict(model, newdata = new_data)
+print("Predicted Sales:")
+print(preds)
+
+# Prediction Error (MSE & RMSE on training data)
+train_preds <- predict(model, newdata = adv)
+mse <- mean((adv$Sales - train_preds)^2)
+print(paste("MSE:", round(mse, 4)))
+print(paste("RMSE:", round(sqrt(mse), 4)))
+
+
+################################################################################
+#                                    SET B                                     #
+################################################################################
+
+================================================================================
+SET B - Q1. Banking Transaction Analysis
+================================================================================
+# 1. Factors of a given account number
+acc_num <- 36
+print(paste("Factors of", acc_num, ":"))
+for (i in 1:acc_num) {
+  if (acc_num %% i == 0) print(i)
+}
+
+# 2. 10 random integers between -50 and 50
+rand_nums <- sample(-50:50, 10, replace = TRUE)
+print("10 Random Integers:")
+print(rand_nums)
+
+# 3. FizzBuzz from 1 to 100
+for (i in 1:100) {
+  if (i %% 15 == 0) print("FizzBuzz")
+  else if (i %% 3 == 0) print("Fizz")
+  else if (i %% 5 == 0) print("Buzz")
+  else print(i)
+}
+
+# 4. 100 random normal values and interval counts
+set.seed(123)
+norm_vals <- rnorm(100, mean = 50, sd = 10)
+intervals <- cut(norm_vals, breaks = seq(20, 80, by = 10))
+print("Occurrences in intervals:")
+print(table(intervals))
+
+================================================================================
+SET B - Q2. Weather Monitoring System
+================================================================================
+# 3D Array: 3 cities, 4 days, 3 metrics
+weather_arr <- array(sample(20:90, 36, replace = TRUE),
+                     dim = c(3, 4, 3),
+                     dimnames = list(c("Chennai", "Delhi", "Mumbai"),
+                                     c("Day1", "Day2", "Day3", "Day4"),
+                                     c("Temp", "Rainfall", "Humidity")))
+print(weather_arr)
+print("Chennai Temperature across all days:")
+print(weather_arr["Chennai", , "Temp"])
+
+# Weather data frame
+weather_df <- data.frame(
+  City = c("Chennai", "Delhi", "Mumbai"),
+  Temp = c(34, 38, 31),
+  Rainfall = c(12, 5, 45)
+)
+
+# Add new column and new observation
+weather_df$Humidity <- c(75, 40, 85)
+weather_df <- rbind(weather_df, data.frame(City = "Kolkata", Temp = 33, Rainfall = 30, Humidity = 80))
+
+# Sort by temperature
+weather_sorted <- weather_df[order(weather_df$Temp), ]
+write.csv(weather_sorted, "weather.csv", row.names = FALSE)
+
+# Read CSV and display
+read_weather <- read.csv("weather.csv")
+print("Contents from weather.csv:")
+print(read_weather)
+
+================================================================================
+SET B - Q3. Air Pollution Monitoring
+================================================================================
+library(reshape2)
+data("airquality")
+print(summary(airquality))
+
+# Melt and Cast for monthly averages
+aq_melt <- melt(airquality, id.vars = c("Month", "Day"), na.rm = TRUE)
+aq_monthly <- dcast(aq_melt, Month ~ variable, mean)
+print("Monthly Averages:")
+print(aq_monthly)
+
+# Visualize monthly trends
+plot(aq_monthly$Month, aq_monthly$Ozone, type = "o", col = "blue",
+     xlab = "Month", ylab = "Average Ozone", main = "Monthly Ozone Trend")
+barplot(aq_monthly$Temp, names.arg = aq_monthly$Month, col = "orange",
+        xlab = "Month", ylab = "Avg Temperature", main = "Monthly Avg Temperature")
+
+================================================================================
+SET B - Q4. Crime Rate Analysis
+================================================================================
+data("USArrests")
+
+print(paste("Highest Rape:", rownames(USArrests)[which.max(USArrests$Rape)]))
+print(paste("Max Murder:", rownames(USArrests)[which.max(USArrests$Murder)]))
+print(paste("Min Murder:", rownames(USArrests)[which.min(USArrests$Murder)]))
+
+print("Correlation Matrix:")
+print(cor(USArrests))
+
+print("States with Assault > Median:")
+print(rownames(USArrests)[USArrests$Assault > median(USArrests$Assault)])
+
+print("States with Murder in Bottom 25%:")
+print(rownames(USArrests)[USArrests$Murder < quantile(USArrests$Murder, 0.25)])
+
+# Visualizations
+hist(USArrests$Murder, main = "Histogram of Murder", col = "skyblue")
+plot(density(USArrests$Assault), main = "Density Plot of Assault")
+plot(USArrests$UrbanPop, USArrests$Murder, pch = 19, col = "red",
+     main = "Murder vs UrbanPop", xlab = "UrbanPop", ylab = "Murder")
+barplot(USArrests$Rape, names.arg = rownames(USArrests), las = 2,
+        main = "Rape Rate by State", col = "coral")
+
+
+################################################################################
+#                                    SET C                                     #
+################################################################################
+
+================================================================================
+SET C - Q1. University Examination Result Processing
+================================================================================
+exam_data <- data.frame(
+  name = c("Arun", "Divya", "Kiran", "Sneha", "Vikram"),
+  score = c(82, 65, 91, 58, 76),
+  attempts = c(1, 2, 1, 3, 1),
+  qualify = c("Yes", "No", "Yes", "No", "Yes")
+)
+
+# Extract students scoring above 70
+print("Students scoring > 70:")
+print(subset(exam_data, score > 70))
+
+# Add new student and Grade column
+exam_data <- rbind(exam_data, data.frame(name = "Meena", score = 88, attempts = 1, qualify = "Yes"))
+exam_data$Grade <- ifelse(exam_data$score >= 80, "A", ifelse(exam_data$score >= 60, "B", "C"))
+
+# Sort by score, save CSV, read back
+exam_sorted <- exam_data[order(exam_data$score), ]
+write.csv(exam_sorted, "exam_results.csv", row.names = FALSE)
+print(read.csv("exam_results.csv"))
+
+================================================================================
+SET C - Q2. Agricultural Crop Classification
+================================================================================
+# Factor variables
+crops <- factor(c("Rice", "Wheat", "Maize", "Rice", "Wheat"))
+print(crops)
+
+# Random sample of 10 letters
+set.seed(10)
+rand_letters <- sample(LETTERS, 10, replace = TRUE)
+print(rand_letters)
+
+# Random crop yield from normal distribution & count in ranges
+yields <- rnorm(50, mean = 40, sd = 8)
+print(table(cut(yields, breaks = c(20, 30, 40, 50, 60))))
+
+# List with crop names, yield values, and average yield function
+crop_list <- list(
+  Crops = c("Rice", "Wheat", "Maize"),
+  Yields = yields,
+  AvgYield = function(y) { mean(y) }
+)
+print(paste("Average Yield:", round(crop_list$AvgYield(crop_list$Yields), 2)))
+
+================================================================================
+SET C - Q3. Poultry Farm Growth Analysis
+================================================================================
+library(reshape2)
+data("ChickWeight")
+str(ChickWeight)
+summary(ChickWeight)
+
+# Sort by weight and Time
+cw_sorted <- ChickWeight[order(ChickWeight$weight, ChickWeight$Time), ]
+print(head(cw_sorted))
+
+# Melt and Cast
+cw_melt <- melt(ChickWeight, id.vars = c("Chick", "Time", "Diet"))
+cw_avg <- dcast(cw_melt, Diet ~ variable, mean)
+print("Average Weight by Diet:")
+print(cw_avg)
+
+# Plot growth trends
+cw_time <- dcast(cw_melt, Time ~ Diet, mean)
+matplot(cw_time$Time, cw_time[, -1], type = "l", lty = 1, col = 1:4,
+        xlab = "Time", ylab = "Mean Weight", main = "Chick Growth Trends by Diet")
+legend("topleft", legend = paste("Diet", 1:4), col = 1:4, lty = 1)
+
+================================================================================
+SET C - Q4. Flower Species Classification Using Logistic Regression
+================================================================================
+data("iris")
+# Select two species for binary logistic regression
+iris_bin <- subset(iris, Species %in% c("setosa", "versicolor"))
+iris_bin$Species <- factor(iris_bin$Species)
+
+set.seed(123)
+train_idx <- sample(1:nrow(iris_bin), 0.8 * nrow(iris_bin))
+train_data <- iris_bin[train_idx, ]
+test_data <- iris_bin[-train_idx, ]
+
+# Logistic regression model
+log_model <- glm(Species ~ Petal.Length + Petal.Width, data = train_data, family = binomial)
+probs <- predict(log_model, newdata = test_data, type = "response")
+preds <- ifelse(probs > 0.5, "versicolor", "setosa")
+
+# Confusion Matrix and Accuracy
+cm <- table(Predicted = preds, Actual = test_data$Species)
+print("Confusion Matrix:")
+print(cm)
+acc <- sum(diag(cm)) / sum(cm)
+print(paste("Accuracy:", round(acc * 100, 2), "%"))
+
+
+################################################################################
+#                                    SET D                                     #
+################################################################################
+
+================================================================================
+SET D - Q1. Hospital Patient Information System
+================================================================================
+p_age <- c(28, 45, 62)
+p_name <- c("Ravi", "Sita", "Manoj")
+p_admitted <- c(TRUE, FALSE, TRUE)
+
+test_mat <- matrix(c(120, 80, 95, 130, 85, 110, 140, 90, 105),
+                   nrow = 3, ncol = 3, byrow = TRUE,
+                   dimnames = list(p_name, c("BP_Sys", "BP_Dia", "Sugar")))
+
+patient_list <- list(
+  Names = p_name,
+  Ages = p_age,
+  Admitted = p_admitted,
+  Tests = test_mat,
+  AvgTest = function(m) { colMeans(m) }
+)
+
+print(patient_list)
+print("Accessing Patient Names:")
+print(patient_list$Names)
+print("Average Test Results:")
+print(patient_list$AvgTest(patient_list$Tests))
+
+================================================================================
+SET D - Q2. Supermarket Inventory Management
+================================================================================
+inv_mat <- matrix(sample(10:100, 20), nrow = 5, ncol = 4,
+                  dimnames = list(c("Milk", "Bread", "Eggs", "Rice", "Sugar"),
+                                  c("Branch1", "Branch2", "Branch3", "Branch4")))
+print(inv_mat)
+
+# Arrays across 3 months and combine row-wise
+m1 <- matrix(1:6, nrow = 2, ncol = 3)
+m2 <- matrix(7:12, nrow = 2, ncol = 3)
+m3 <- matrix(13:18, nrow = 2, ncol = 3)
+combined <- rbind(m1, m2, m3)
+print("Combined Row-wise:")
+print(combined)
+
+# Data frame with total value and sorting
+prod_df <- data.frame(
+  Product = c("Milk", "Bread", "Eggs", "Rice", "Sugar"),
+  Quantity = c(50, 40, 100, 30, 60),
+  Price = c(45, 35, 6, 70, 40)
+)
+prod_df$TotalValue <- prod_df$Quantity * prod_df$Price
+prod_sorted <- prod_df[order(prod_df$TotalValue), ]
+print(prod_sorted)
+
+================================================================================
+SET D - Q3. Titanic Passenger Survival Analysis
+================================================================================
+data("Titanic")
+titanic_df <- as.data.frame(Titanic)
+print(summary(titanic_df))
+
+# Bar chart: Survival vs Class
+surv_class <- xtabs(Freq ~ Survived + Class, data = titanic_df)
+barplot(surv_class, beside = TRUE, legend = TRUE, col = c("red", "green"),
+        main = "Survival by Passenger Class", xlab = "Class", ylab = "Count")
+
+# Modify by Gender
+surv_sex <- xtabs(Freq ~ Survived + Sex, data = titanic_df)
+barplot(surv_sex, beside = TRUE, legend = TRUE, col = c("red", "green"),
+        main = "Survival by Gender", xlab = "Gender", ylab = "Count")
+
+# Age distribution
+age_dist <- xtabs(Freq ~ Age, data = titanic_df)
+barplot(age_dist, col = "skyblue", main = "Passenger Age Distribution",
+        xlab = "Age Group", ylab = "Frequency")
+
+================================================================================
+SET D - Q4. Sales Forecasting Using Regression
+================================================================================
+adv <- data.frame(
+  Spend = c(100, 200, 300, 400, 500, 600),
+  Sales = c(1200, 2100, 3150, 4050, 5200, 6100)
+)
+
+model <- lm(Sales ~ Spend, data = adv)
+print(summary(model))
+
+# Predict for 3 new values
+new_spend <- data.frame(Spend = c(250, 450, 700))
+print("Predicted Sales:")
+print(predict(model, newdata = new_spend))
+
+# Mean Squared Error
+mse <- mean((adv$Sales - predict(model))^2)
+print(paste("MSE:", round(mse, 2)))
+
+
+################################################################################
+#                                    SET E                                     #
+################################################################################
+
+================================================================================
+SET E - Q1. College Library Management
+================================================================================
+book_ids <- c(101, 102, 103, 104)
+book_titles <- c("R Programming", "Statistics", "Data Science", "Machine Learning")
+available <- c(TRUE, TRUE, FALSE, TRUE)
+
+sec_mat <- matrix(c(50, 30, 20, 40, 60, 25, 35, 45, 55), nrow = 3, ncol = 3,
+                  dimnames = list(c("SecA", "SecB", "SecC"), c("CS", "Math", "Stats")))
+
+categories <- factor(c("Tech", "Science", "Tech", "AI"))
+
+lib_list <- list(
+  IDs = book_ids,
+  Titles = book_titles,
+  Available = available,
+  Sections = sec_mat,
+  Categories = categories,
+  TotalBooks = function(m) { sum(m) }
+)
+
+print(lib_list)
+print(paste("Total Books:", lib_list$TotalBooks(sec_mat)))
+
+================================================================================
+SET E - Q2. Student Performance Data Processing
+================================================================================
+stud_df <- data.frame(
+  Name = c("Anu", "Bala", "Chitra", "Deepak"),
+  Marks = c(85, 68, 92, 74),
+  Attendance = c(90, 78, 95, 82),
+  Grade = c("A", "B", "A+", "B")
+)
+
+# Extract marks > 75
+print(subset(stud_df, Marks > 75))
+
+# Add new row and Eligibility column
+stud_df <- rbind(stud_df, data.frame(Name = "Esha", Marks = 80, Attendance = 88, Grade = "A"))
+stud_df$Eligibility <- ifelse(stud_df$Attendance >= 75, "Eligible", "Not Eligible")
+
+# Sort by marks and save CSV
+stud_sorted <- stud_df[order(stud_df$Marks), ]
+print(stud_sorted)
+write.csv(stud_sorted, "student_performance.csv", row.names = FALSE)
+
+================================================================================
+SET E - Q3. Statistical Analysis of Iris Dataset
+================================================================================
+data("iris")
+print(dim(iris))
+print(summary(iris))
+print(sapply(iris[, 1:4], sd))
+print(sapply(iris[, 1:4], quantile))
+
+# Group by Species mean
+print(aggregate(. ~ Species, data = iris, mean))
+
+# Categorize Sepal.Length & pivot table
+iris$SL_Cat <- cut(iris$Sepal.Length, breaks = 3, labels = c("Short", "Medium", "Long"))
+pivot_tbl <- table(iris$Species, iris$SL_Cat)
+print(pivot_tbl)
+
+# Boxplot and Bar plot
+boxplot(Sepal.Length ~ Species, data = iris, main = "Sepal Length Boxplot", col = "lightgreen")
+barplot(pivot_tbl, beside = TRUE, legend = TRUE, col = c("red", "green", "blue"),
+        main = "Species vs Sepal Length Category")
+
+================================================================================
+SET E - Q4. Chick Growth Prediction
+================================================================================
+data("ChickWeight")
+model <- lm(weight ~ Time + Diet, data = ChickWeight)
+print(summary(model))
+
+# Predict for new observations
+new_obs <- data.frame(Time = c(10, 15, 20), Diet = factor(c(1, 2, 3), levels = levels(ChickWeight$Diet)))
+print("Predicted Weights:")
+print(predict(model, newdata = new_obs))
+
+# MSE
+preds <- predict(model, newdata = ChickWeight)
+mse <- mean((ChickWeight$weight - preds)^2)
+print(paste("MSE:", round(mse, 2)))
+
+
+################################################################################
+#                                    SET F                                     #
+################################################################################
+
+================================================================================
+SET F - Q1. Online Shopping Application
+================================================================================
+prices <- c(499, 1299, 799, 2499)
+prod_names <- c("Mouse", "Keyboard", "Headset", "Webcam")
+avail <- c(TRUE, TRUE, FALSE, TRUE)
+print(prices); print(prod_names); print(avail)
+
+# 10 random integers between -50 and 50
+print(sample(-50:50, 10, replace = TRUE))
+
+# Factors of a number
+num <- 24
+print(paste("Factors of", num, ":"))
+for (i in 1:num) { if (num %% i == 0) print(i) }
+
+# FizzBuzz 1 to 100
+for (i in 1:100) {
+  if (i %% 15 == 0) print("FizzBuzz")
+  else if (i %% 3 == 0) print("Fizz")
+  else if (i %% 5 == 0) print("Buzz")
+  else print(i)
+}
+
+# Empty plot with specified axis limits
+plot(1, type = "n", xlim = c(0, 100), ylim = c(0, 50),
+     xlab = "X-Axis", ylab = "Y-Axis", main = "Empty Plot")
+
+================================================================================
+SET F - Q2. Environmental Data Reshaping
+================================================================================
+library(reshape2)
+data("airquality")
+
+# Identify missing values
+print("Total Missing Values:")
+print(sum(is.na(airquality)))
+print("Missing Values per Column:")
+print(colSums(is.na(airquality)))
+
+# Melt and Cast
+aq_melt <- melt(airquality, id.vars = c("Month", "Day"), na.rm = TRUE)
+aq_avg <- dcast(aq_melt, Month ~ variable, mean)
+print(aq_avg)
+
+# Plots
+plot(aq_avg$Month, aq_avg$Temp, type = "o", col = "red",
+     main = "Monthly Avg Temperature", xlab = "Month", ylab = "Temp")
+
+================================================================================
+SET F - Q3. State Crime Statistics Visualization
+================================================================================
+data("USArrests")
+print(summary(USArrests))
+print(paste("Highest Rape:", rownames(USArrests)[which.max(USArrests$Rape)]))
+print(paste("Max Murder:", rownames(USArrests)[which.max(USArrests$Murder)]))
+print(paste("Min Murder:", rownames(USArrests)[which.min(USArrests$Murder)]))
+print(cor(USArrests))
+
+hist(USArrests$Assault, main = "Histogram of Assault", col = "lightblue")
+plot(density(USArrests$Murder), main = "Density Plot of Murder")
+plot(USArrests$UrbanPop, USArrests$Rape, pch = 19, col = "purple",
+     main = "Rape vs UrbanPop", xlab = "UrbanPop", ylab = "Rape")
+barplot(USArrests$Murder, names.arg = rownames(USArrests), las = 2,
+        main = "Murder Rate by State", col = "orange")
+
+================================================================================
+SET F - Q4. Student Flower Classification
+================================================================================
+data("iris")
+iris_sub <- subset(iris, Species %in% c("versicolor", "virginica"))
+iris_sub$Species <- factor(iris_sub$Species)
+
+set.seed(42)
+idx <- sample(1:nrow(iris_sub), 0.8 * nrow(iris_sub))
+train <- iris_sub[idx, ]
+test <- iris_sub[-idx, ]
+
+model <- glm(Species ~ Petal.Length + Petal.Width, data = train, family = binomial)
+probs <- predict(model, newdata = test, type = "response")
+preds <- ifelse(probs > 0.5, "virginica", "versicolor")
+
+cm <- table(Predicted = preds, Actual = test$Species)
+print(cm)
+print(paste("Accuracy:", round(sum(diag(cm)) / sum(cm) * 100, 2), "%"))
+
+
+################################################################################
+#                                    SET G                                     #
+################################################################################
+
+================================================================================
+SET G - Q1. Railway Passenger Information System
+================================================================================
+p_ages <- c(25, 42, 19, 60, 34)
+p_names <- c("A", "B", "C", "D", "E")
+confirmed <- c(TRUE, TRUE, FALSE, TRUE, TRUE)
+
+# 5x4 Booking Matrix
+book_mat <- matrix(1:20, nrow = 5, ncol = 4,
+                   dimnames = list(p_names, c("TrainNo", "Coach", "Seat", "Fare")))
+print(book_mat)
+
+# 3D Array across 3 trains
+train_arr <- array(1:24, dim = c(2, 4, 3),
+                   dimnames = list(c("P1", "P2"), c("C1", "C2", "C3", "C4"),
+                                   c("Train1", "Train2", "Train3")))
+print("Selected Element (P1, C2, Train3):")
+print(train_arr["P1", "C2", "Train3"])
+
+# List with passenger details and average age function
+rail_list <- list(Names = p_names, Ages = p_ages, Confirmed = confirmed,
+                  AvgAge = function(a) { mean(a) })
+print(paste("Average Passenger Age:", rail_list$AvgAge(p_ages)))
+
+================================================================================
+SET G - Q2. Manufacturing Quality Control
+================================================================================
+set.seed(101)
+dims <- rnorm(100, mean = 10, sd = 0.5)
+print(table(cut(dims, breaks = c(8, 9, 10, 11, 12))))
+
+qc_df <- data.frame(
+  ProductID = 1:5,
+  Measurement = c(9.8, 10.2, 10.5, 9.4, 10.0),
+  Status = c("Pass", "Pass", "Fail", "Fail", "Pass")
+)
+
+# Add new record, sort, export CSV
+qc_df <- rbind(qc_df, data.frame(ProductID = 6, Measurement = 10.1, Status = "Pass"))
+qc_sorted <- qc_df[order(qc_df$Measurement), ]
+print(qc_sorted)
+write.csv(qc_sorted, "quality_control.csv", row.names = FALSE)
+
+================================================================================
+SET G - Q3. Poultry Feed Performance Analysis
+================================================================================
+library(reshape2)
+data("ChickWeight")
+str(ChickWeight)
+summary(ChickWeight)
+print(dim(ChickWeight))
+
+cw_sorted <- ChickWeight[order(ChickWeight$weight), ]
+print(head(cw_sorted))
+
+cw_melt <- melt(ChickWeight, id.vars = c("Chick", "Time", "Diet"))
+print(dcast(cw_melt, Diet ~ variable, mean))
+
+# Line graph comparing growth across diets
+cw_growth <- dcast(cw_melt, Time ~ Diet, mean)
+matplot(cw_growth$Time, cw_growth[, -1], type = "l", lty = 1, col = 1:4,
+        xlab = "Time", ylab = "Average Weight", main = "Growth Comparison Across Diets")
+legend("topleft", legend = paste("Diet", 1:4), col = 1:4, lty = 1)
+
+================================================================================
+SET G - Q4. Statistical Graphical Analysis
+================================================================================
+sales_df <- data.frame(
+  Month = 1:6,
+  Category = c("Electronics", "Clothing", "Home", "Electronics", "Clothing", "Home"),
+  Sales = c(500, 300, 400, 650, 350, 480),
+  Profit = c(80, 45, 60, 110, 55, 75)
+)
+
+boxplot(sales_df$Sales, main = "Sales Boxplot", col = "lightgreen")
+hist(sales_df$Sales, main = "Sales Histogram", col = "skyblue", xlab = "Sales")
+barplot(tapply(sales_df$Sales, sales_df$Category, sum), main = "Category-wise Sales", col = "orange")
+plot(sales_df$Month, sales_df$Sales, type = "o", col = "blue",
+     main = "Monthly Sales Trend", xlab = "Month", ylab = "Sales")
+plot(sales_df$Sales, sales_df$Profit, pch = 19, col = "purple",
+     main = "Sales vs Profit", xlab = "Sales", ylab = "Profit")
+
+
+################################################################################
+#                                    SET H                                     #
+################################################################################
+
+================================================================================
+SET H - Q1. Hospital Laboratory Test Analysis
+================================================================================
+test_vals <- c(98.6, 101.2, 99.0)
+p_names <- c("P1", "P2", "P3")
+status <- c(TRUE, FALSE, TRUE)
+
+m5x4 <- matrix(1:20, nrow = 5, ncol = 4, dimnames = list(paste0("R",1:5), paste0("C",1:4)))
+m3x3 <- matrix(1:9, nrow = 3, ncol = 3, dimnames = list(paste0("R",1:3), paste0("C",1:3)))
+m2x2 <- matrix(1:4, nrow = 2, ncol = 2, dimnames = list(c("R1","R2"), c("C1","C2")))
+print(m5x4); print(m3x3); print(m2x2)
+
+lab_arr <- array(sample(70:120, 12), dim = c(2, 3, 2),
+                 dimnames = list(c("P1", "P2"), c("Day1", "Day2", "Day3"), c("Test1", "Test2")))
+print(lab_arr["P1", "Day2", "Test1"])
+
+# Combine arrays row-wise
+a1 <- matrix(1:6, nrow = 2, ncol = 3)
+a2 <- matrix(7:12, nrow = 2, ncol = 3)
+print(rbind(a1, a2))
+
+================================================================================
+SET H - Q2. Human Resource Salary Analysis
+================================================================================
+dept <- factor(c("HR", "IT", "Finance", "IT"))
+hr_df <- data.frame(
+  Name = c("Asha", "Ben", "Chris", "Diya"),
+  Salary = c(45000, 75000, 60000, 82000),
+  Department = dept
+)
+
+hr_list <- list(
+  Names = hr_df$Name,
+  Salaries = hr_df$Salary,
+  Matrix = matrix(hr_df$Salary, nrow = 2),
+  AvgSalary = function(s) { mean(s) }
+)
+print(paste("Average Salary:", hr_list$AvgSalary(hr_df$Salary)))
+
+# Add new employee, extract > 60000, sort, save CSV
+hr_df <- rbind(hr_df, data.frame(Name = "Evan", Salary = 70000, Department = "Finance"))
+print("Employees earning > 60000:")
+print(subset(hr_df, Salary > 60000))
+
+hr_sorted <- hr_df[order(hr_df$Salary), ]
+write.csv(hr_sorted, "hr_salaries.csv", row.names = FALSE)
+
+================================================================================
+SET H - Q3. Passenger and Flower Dataset Visualization
+================================================================================
+# Titanic Dataset
+data("Titanic")
+t_df <- as.data.frame(Titanic)
+barplot(xtabs(Freq ~ Survived + Class, data = t_df), beside = TRUE, legend = TRUE,
+        col = c("red", "green"), main = "Titanic Survival vs Class")
+barplot(xtabs(Freq ~ Survived + Sex, data = t_df), beside = TRUE, legend = TRUE,
+        col = c("red", "green"), main = "Titanic Survival vs Gender")
+barplot(xtabs(Freq ~ Age, data = t_df), col = "skyblue", main = "Titanic Age Distribution")
+
+# Iris Dataset
+data("iris")
+print(summary(iris))
+print(sapply(iris[, 1:4], sd))
+print(sapply(iris[, 1:4], quantile))
+boxplot(Sepal.Length ~ Species, data = iris, col = "lightgreen", main = "Iris Sepal Length")
+plot(iris$Sepal.Length, iris$Petal.Length, col = iris$Species, pch = 19,
+     main = "Iris Sepal vs Petal Length")
+
+================================================================================
+SET H - Q4. Predictive Statistical Modelling
+================================================================================
+# 1. Simple Linear Regression (Advertising)
+adv <- data.frame(Spend = c(10, 20, 30, 40, 50), Sales = c(14, 26, 35, 48, 59))
+adv_model <- lm(Sales ~ Spend, data = adv)
+print(summary(adv_model))
+print("Predicted Sales for Spend = 35, 60:")
+print(predict(adv_model, newdata = data.frame(Spend = c(35, 60))))
+
+# 2. Multiple Regression (ChickWeight)
+data("ChickWeight")
+cw_model <- lm(weight ~ Time + Diet, data = ChickWeight)
+print(summary(cw_model))
+cw_preds <- predict(cw_model, newdata = ChickWeight)
+mse <- mean((ChickWeight$weight - cw_preds)^2)
+print(paste("ChickWeight Model MSE:", round(mse, 2)))
